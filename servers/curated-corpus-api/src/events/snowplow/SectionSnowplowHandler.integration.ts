@@ -72,6 +72,7 @@ const sectionEventContextData = {
   end_date: getUnixTimestamp(mockSection.endDate),
   followable: mockSection.followable,
   allow_ads: mockSection.allowAds,
+  auto_update_metadata: mockSection.autoUpdateMetadata,
 };
 
 function assertValidSnowplowSectionEvents(data) {

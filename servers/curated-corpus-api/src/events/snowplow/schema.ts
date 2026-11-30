@@ -335,6 +335,11 @@ export type Section = {
    * Whether ads can be displayed in this section.
    */
   allow_ads: boolean;
+  /**
+   * Whether the article crawler updates the metadata, currently the title
+   * and excerpt, of this section's items when the publisher revises them.
+   */
+  auto_update_metadata: boolean;
 };
 
 /**

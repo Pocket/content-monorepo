@@ -109,6 +109,7 @@ export class SectionSnowplowHandler extends CuratedCorpusSnowplowHandler {
         action_screen: section.action_screen ?? undefined,
         followable: section.followable,
         allow_ads: section.allowAds,
+        auto_update_metadata: section.autoUpdateMetadata,
       },
     };
 
