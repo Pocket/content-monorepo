@@ -55,51 +55,33 @@ describe('mutations: Section (updateSectionAutoUpdateMetadata)', () => {
     await clearDb(db);
   });
 
-  it('should turn on autoUpdateMetadata', async () => {
-    const input: UpdateSectionAutoUpdateMetadataApiInput = {
-      externalId: 'sports',
-      autoUpdateMetadata: true,
-    };
-
-    const result = await request(app)
-      .post(graphQLUrl)
-      .set(headers)
-      .send({
-        query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
-        variables: { data: input },
+  it.each([true, false])(
+    'should set autoUpdateMetadata to %s',
+    async (autoUpdateMetadata) => {
+      await db.section.update({
+        where: { externalId: 'sports' },
+        data: { autoUpdateMetadata: !autoUpdateMetadata },
       });
+      const input: UpdateSectionAutoUpdateMetadataApiInput = {
+        externalId: 'sports',
+        autoUpdateMetadata,
+      };
 
-    expect(result.body.errors).toBeUndefined();
-    expect(result.body.data).not.toBeNull();
-    const section = result.body.data?.updateSectionAutoUpdateMetadata;
-    expect(section.externalId).toEqual('sports');
-    expect(section.autoUpdateMetadata).toBe(true);
-  });
+      const result = await request(app)
+        .post(graphQLUrl)
+        .set(headers)
+        .send({
+          query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
+          variables: { data: input },
+        });
 
-  it('should turn off autoUpdateMetadata', async () => {
-    await db.section.update({
-      where: { externalId: 'sports' },
-      data: { autoUpdateMetadata: true },
-    });
-    const input: UpdateSectionAutoUpdateMetadataApiInput = {
-      externalId: 'sports',
-      autoUpdateMetadata: false,
-    };
-
-    const result = await request(app)
-      .post(graphQLUrl)
-      .set(headers)
-      .send({
-        query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
-        variables: { data: input },
-      });
-
-    expect(result.body.errors).toBeUndefined();
-    expect(result.body.data).not.toBeNull();
-    const section = result.body.data?.updateSectionAutoUpdateMetadata;
-    expect(section.externalId).toEqual('sports');
-    expect(section.autoUpdateMetadata).toBe(false);
-  });
+      expect(result.body.errors).toBeUndefined();
+      expect(result.body.data).not.toBeNull();
+      const section = result.body.data?.updateSectionAutoUpdateMetadata;
+      expect(section.externalId).toEqual('sports');
+      expect(section.autoUpdateMetadata).toBe(autoUpdateMetadata);
+    },
+  );
 
   it('should fail if the Section does not exist', async () => {
     const input: UpdateSectionAutoUpdateMetadataApiInput = {

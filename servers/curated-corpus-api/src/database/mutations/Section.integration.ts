@@ -218,32 +218,23 @@ describe('Section', () => {
   });
 
   describe('updateSectionAutoUpdateMetadata', () => {
-    it('should turn on autoUpdateMetadata', async () => {
-      await createSectionHelper(db, { externalId: 'sports' });
+    it.each([true, false])(
+      'should set autoUpdateMetadata to %s',
+      async (autoUpdateMetadata) => {
+        await createSectionHelper(db, {
+          externalId: 'sports',
+          autoUpdateMetadata: !autoUpdateMetadata,
+        });
 
-      const result = await updateSectionAutoUpdateMetadata(db, {
-        externalId: 'sports',
-        autoUpdateMetadata: true,
-      });
+        const result = await updateSectionAutoUpdateMetadata(db, {
+          externalId: 'sports',
+          autoUpdateMetadata,
+        });
 
-      expect(result.externalId).toEqual('sports');
-      expect(result.autoUpdateMetadata).toBe(true);
-    });
-
-    it('should turn off autoUpdateMetadata', async () => {
-      await createSectionHelper(db, {
-        externalId: 'sports',
-        autoUpdateMetadata: true,
-      });
-
-      const result = await updateSectionAutoUpdateMetadata(db, {
-        externalId: 'sports',
-        autoUpdateMetadata: false,
-      });
-
-      expect(result.externalId).toEqual('sports');
-      expect(result.autoUpdateMetadata).toBe(false);
-    });
+        expect(result.externalId).toEqual('sports');
+        expect(result.autoUpdateMetadata).toBe(autoUpdateMetadata);
+      },
+    );
   });
 
   describe('createCustomSection', () => {
