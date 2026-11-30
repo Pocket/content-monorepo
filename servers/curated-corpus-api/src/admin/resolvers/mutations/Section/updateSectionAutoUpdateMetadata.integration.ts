@@ -8,6 +8,7 @@ import {
   ActivitySource,
   MozillaAccessGroup,
   ScheduledSurfacesEnum,
+  UpdateSectionAutoUpdateMetadataApiInput,
 } from 'content-common';
 
 import { client } from '../../../../database/client';
@@ -55,34 +56,69 @@ describe('mutations: Section (updateSectionAutoUpdateMetadata)', () => {
   });
 
   it('should turn on autoUpdateMetadata', async () => {
+    const input: UpdateSectionAutoUpdateMetadataApiInput = {
+      externalId: 'sports',
+      autoUpdateMetadata: true,
+    };
+
     const result = await request(app)
       .post(graphQLUrl)
       .set(headers)
       .send({
         query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
-        variables: {
-          data: { externalId: 'sports', autoUpdateMetadata: true },
-        },
+        variables: { data: input },
       });
 
     expect(result.body.errors).toBeUndefined();
-    expect(
-      result.body.data?.updateSectionAutoUpdateMetadata.autoUpdateMetadata,
-    ).toBe(true);
+    expect(result.body.data).not.toBeNull();
+    const section = result.body.data?.updateSectionAutoUpdateMetadata;
+    expect(section.externalId).toEqual('sports');
+    expect(section.autoUpdateMetadata).toBe(true);
   });
 
-  it('should fail if the Section does not exist', async () => {
+  it('should turn off autoUpdateMetadata', async () => {
+    await db.section.update({
+      where: { externalId: 'sports' },
+      data: { autoUpdateMetadata: true },
+    });
+    const input: UpdateSectionAutoUpdateMetadataApiInput = {
+      externalId: 'sports',
+      autoUpdateMetadata: false,
+    };
+
     const result = await request(app)
       .post(graphQLUrl)
       .set(headers)
       .send({
         query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
-        variables: {
-          data: { externalId: 'missing', autoUpdateMetadata: true },
-        },
+        variables: { data: input },
+      });
+
+    expect(result.body.errors).toBeUndefined();
+    expect(result.body.data).not.toBeNull();
+    const section = result.body.data?.updateSectionAutoUpdateMetadata;
+    expect(section.externalId).toEqual('sports');
+    expect(section.autoUpdateMetadata).toBe(false);
+  });
+
+  it('should fail if the Section does not exist', async () => {
+    const input: UpdateSectionAutoUpdateMetadataApiInput = {
+      externalId: 'missing',
+      autoUpdateMetadata: true,
+    };
+
+    const result = await request(app)
+      .post(graphQLUrl)
+      .set(headers)
+      .send({
+        query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
+        variables: { data: input },
       });
 
     expect(result.body.errors?.[0].extensions?.code).toEqual('NOT_FOUND');
+    expect(result.body.errors?.[0].message).toContain(
+      'Cannot update the section: Section with id "missing" does not exist.',
+    );
   });
 
   it('should fail if the user cannot write to the surface', async () => {

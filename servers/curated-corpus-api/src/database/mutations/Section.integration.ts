@@ -8,6 +8,7 @@ import {
   deleteCustomSection,
   disableEnableSection,
   updateSection,
+  updateSectionAutoUpdateMetadata,
   updateCustomSection
 } from './Section';
 import {
@@ -213,6 +214,35 @@ describe('Section', () => {
 
       expect(result.externalId).toEqual('active-890');
       expect(result.disabled).toBeFalsy();
+    });
+  });
+
+  describe('updateSectionAutoUpdateMetadata', () => {
+    it('should turn on autoUpdateMetadata', async () => {
+      await createSectionHelper(db, { externalId: 'sports' });
+
+      const result = await updateSectionAutoUpdateMetadata(db, {
+        externalId: 'sports',
+        autoUpdateMetadata: true,
+      });
+
+      expect(result.externalId).toEqual('sports');
+      expect(result.autoUpdateMetadata).toBe(true);
+    });
+
+    it('should turn off autoUpdateMetadata', async () => {
+      await createSectionHelper(db, {
+        externalId: 'sports',
+        autoUpdateMetadata: true,
+      });
+
+      const result = await updateSectionAutoUpdateMetadata(db, {
+        externalId: 'sports',
+        autoUpdateMetadata: false,
+      });
+
+      expect(result.externalId).toEqual('sports');
+      expect(result.autoUpdateMetadata).toBe(false);
     });
   });
 

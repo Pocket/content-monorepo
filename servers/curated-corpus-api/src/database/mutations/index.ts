@@ -10,7 +10,6 @@ export {
   moveScheduledItemToBottom,
 } from './ScheduledItem';
 export { createScheduleReview } from './ScheduleReview';
-export { createSection, disableEnableSection, updateSection, createCustomSection, deleteCustomSection, updateCustomSection } from './Section';
-export { updateSectionAutoUpdateMetadata } from './Section';
+export { createSection, disableEnableSection, updateSection, createCustomSection, deleteCustomSection, updateCustomSection, updateSectionAutoUpdateMetadata } from './Section';
 export { createSectionItem, updateSectionItem, removeSectionItem } from './SectionItem';
 export { createOrUpdatePublisherDomain } from './PublisherDomain';

@@ -144,8 +144,7 @@ export const resolvers = {
     updateSectionItem: updateSectionItem,
     removeSectionItem: removeSectionItem,
     disableEnableSection: disableEnableSection,
-    updateSectionAutoUpdateMetadata:
-      updateSectionAutoUpdateMetadata,
+    updateSectionAutoUpdateMetadata: updateSectionAutoUpdateMetadata,
     createCustomSection: createCustomSection,
     deleteCustomSection: deleteCustomSection,
     updateCustomSection: updateCustomSection,
