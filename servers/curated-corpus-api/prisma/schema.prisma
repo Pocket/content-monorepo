@@ -151,6 +151,8 @@ model Section {
   followable            Boolean         @default(true)
   // whether ads can be displayed in this section
   allowAds              Boolean         @default(true)
+  // whether the crawler updates item titles and excerpts from the publisher
+  autoUpdateTitleAndExcerpt Boolean     @default(false)
 
   // relations
   sectionItems          SectionItem[]

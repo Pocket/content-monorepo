@@ -43,6 +43,7 @@ const mockSection: Section = {
   endDate: new Date('2024-12-31'),
   followable: true,
   allowAds: true,
+  autoUpdateTitleAndExcerpt: false,
 };
 
 const sectionEventData: SectionPayload = {
@@ -201,6 +202,7 @@ describe('SectionSnowplowHandler', () => {
         endDate: null,
         followable: true,
         allowAds: true,
+        autoUpdateTitleAndExcerpt: false,
       };
 
       emitter.emit(SectionEventType.CREATE_SECTION, {
