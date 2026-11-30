@@ -8,7 +8,7 @@ import {
   createSection as dbCreateSection,
   updateSection as dbUpdateSection,
   disableEnableSection as dbDisableEnableSection,
-  updateSectionAutoUpdateTitleAndExcerpt as dbUpdateSectionAutoUpdateTitleAndExcerpt,
+  updateSectionAutoUpdateMetadata as dbUpdateSectionAutoUpdateMetadata,
   createCustomSection as dbCreateCustomSection,
   deleteCustomSection as dbDeleteCustomSection,
   updateCustomSection as dbUpdateCustomSection,
@@ -129,13 +129,13 @@ export async function disableEnableSection(
 }
 
 /**
- * Turn automatic title and excerpt updates on or off for a Section.
+ * Turn automatic metadata updates on or off for a Section.
  *
  * @param parent
  * @param data
  * @param context
  */
-export async function updateSectionAutoUpdateTitleAndExcerpt(
+export async function updateSectionAutoUpdateMetadata(
   parent,
   { data },
   context: IAdminContext,
@@ -157,7 +157,7 @@ export async function updateSectionAutoUpdateTitleAndExcerpt(
     throw new AuthenticationError(ACCESS_DENIED_ERROR);
   }
 
-  const updatedSection = await dbUpdateSectionAutoUpdateTitleAndExcerpt(
+  const updatedSection = await dbUpdateSectionAutoUpdateMetadata(
     context.db,
     data,
   );

@@ -619,15 +619,15 @@ input DisableEnableSectionInput {
 }
 
 """
-Input data for turning automatic title and excerpt updates on or off for a Section
+Input data for turning automatic metadata updates on or off for a Section
 """
-input UpdateSectionAutoUpdateTitleAndExcerptInput {
+input UpdateSectionAutoUpdateMetadataInput {
   externalId: ID!
   """
-  Whether the crawler updates the title and excerpt of this Section's items
-  when the publisher revises them.
+  Whether the crawler updates the metadata, currently the title and excerpt,
+  of this Section's items when the publisher revises them.
   """
-  autoUpdateTitleAndExcerpt: Boolean!
+  autoUpdateMetadata: Boolean!
 }
 
 extend type Section {
@@ -659,10 +659,10 @@ extend type Section {
   """
   endDate: Date
   """
-  Whether the crawler updates the title and excerpt of this Section's items
-  when the publisher revises them.
+  Whether the crawler updates the metadata, currently the title and excerpt,
+  of this Section's items when the publisher revises them.
   """
-  autoUpdateTitleAndExcerpt: Boolean!
+  autoUpdateMetadata: Boolean!
 }
 
 extend type SectionItem {
@@ -1441,10 +1441,10 @@ type Mutation {
   disableEnableSection(data: DisableEnableSectionInput!): Section!
 
   """
-  Turns automatic title and excerpt updates on or off for a Section.
+  Turns automatic metadata updates on or off for a Section.
   """
-  updateSectionAutoUpdateTitleAndExcerpt(
-    data: UpdateSectionAutoUpdateTitleAndExcerptInput!
+  updateSectionAutoUpdateMetadata(
+    data: UpdateSectionAutoUpdateMetadataInput!
   ): Section!
 
   """

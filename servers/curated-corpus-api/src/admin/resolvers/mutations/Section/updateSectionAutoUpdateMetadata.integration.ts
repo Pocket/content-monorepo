@@ -13,11 +13,11 @@ import {
 import { client } from '../../../../database/client';
 import { clearDb, createSectionHelper } from '../../../../test/helpers';
 import { ACCESS_DENIED_ERROR } from '../../../../shared/types';
-import { UPDATE_SECTION_AUTO_UPDATE_TITLE_AND_EXCERPT } from '../sample-mutations.gql';
+import { UPDATE_SECTION_AUTO_UPDATE_METADATA } from '../sample-mutations.gql';
 import { startServer } from '../../../../express';
 import { IAdminContext } from '../../../context';
 
-describe('mutations: Section (updateSectionAutoUpdateTitleAndExcerpt)', () => {
+describe('mutations: Section (updateSectionAutoUpdateMetadata)', () => {
   let app: Express.Application;
   let db: PrismaClient;
   let graphQLUrl: string;
@@ -54,21 +54,20 @@ describe('mutations: Section (updateSectionAutoUpdateTitleAndExcerpt)', () => {
     await clearDb(db);
   });
 
-  it('should turn on autoUpdateTitleAndExcerpt', async () => {
+  it('should turn on autoUpdateMetadata', async () => {
     const result = await request(app)
       .post(graphQLUrl)
       .set(headers)
       .send({
-        query: print(UPDATE_SECTION_AUTO_UPDATE_TITLE_AND_EXCERPT),
+        query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
         variables: {
-          data: { externalId: 'sports', autoUpdateTitleAndExcerpt: true },
+          data: { externalId: 'sports', autoUpdateMetadata: true },
         },
       });
 
     expect(result.body.errors).toBeUndefined();
     expect(
-      result.body.data?.updateSectionAutoUpdateTitleAndExcerpt
-        .autoUpdateTitleAndExcerpt,
+      result.body.data?.updateSectionAutoUpdateMetadata.autoUpdateMetadata,
     ).toBe(true);
   });
 
@@ -77,9 +76,9 @@ describe('mutations: Section (updateSectionAutoUpdateTitleAndExcerpt)', () => {
       .post(graphQLUrl)
       .set(headers)
       .send({
-        query: print(UPDATE_SECTION_AUTO_UPDATE_TITLE_AND_EXCERPT),
+        query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
         variables: {
-          data: { externalId: 'missing', autoUpdateTitleAndExcerpt: true },
+          data: { externalId: 'missing', autoUpdateMetadata: true },
         },
       });
 
@@ -91,9 +90,9 @@ describe('mutations: Section (updateSectionAutoUpdateTitleAndExcerpt)', () => {
       .post(graphQLUrl)
       .set({ ...headers, groups: 'group1' })
       .send({
-        query: print(UPDATE_SECTION_AUTO_UPDATE_TITLE_AND_EXCERPT),
+        query: print(UPDATE_SECTION_AUTO_UPDATE_METADATA),
         variables: {
-          data: { externalId: 'sports', autoUpdateTitleAndExcerpt: true },
+          data: { externalId: 'sports', autoUpdateMetadata: true },
         },
       });
 

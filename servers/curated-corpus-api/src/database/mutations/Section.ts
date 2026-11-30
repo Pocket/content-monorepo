@@ -1,5 +1,5 @@
 import { PrismaClient, Prisma } from '.prisma/client';
-import { CreateCustomSectionInput, CreateSectionInput, DisableEnableSectionInput, UpdateCustomSectionInput, UpdateSectionAutoUpdateTitleAndExcerptInput, Section } from '../types';
+import { CreateCustomSectionInput, CreateSectionInput, DisableEnableSectionInput, UpdateCustomSectionInput, UpdateSectionAutoUpdateMetadataInput, Section } from '../types';
 import { ActivitySource } from 'content-common';
 import { generateSectionSlug } from '../queries/Section';
 
@@ -146,22 +146,21 @@ export async function disableEnableSection(
 }
 
 /**
- * This mutation turns automatic title and excerpt updates on or off for a
- * Section.
+ * This mutation turns automatic metadata updates on or off for a Section.
  *
  * @param db
  * @param data
  * @returns Section
  */
-export async function updateSectionAutoUpdateTitleAndExcerpt(
+export async function updateSectionAutoUpdateMetadata(
   db: PrismaClient,
-  data: UpdateSectionAutoUpdateTitleAndExcerptInput,
+  data: UpdateSectionAutoUpdateMetadataInput,
 ): Promise<Section> {
-  const { externalId, autoUpdateTitleAndExcerpt } = data;
+  const { externalId, autoUpdateMetadata } = data;
 
   return await db.section.update({
     where: { externalId },
-    data: { autoUpdateTitleAndExcerpt },
+    data: { autoUpdateMetadata },
     include: {
       sectionItems: {
         where: { active: true },

@@ -110,11 +110,11 @@ export const DISABLE_ENABLE_SECTION = gql`
     ${AdminSectionData}
 `;
 
-export const UPDATE_SECTION_AUTO_UPDATE_TITLE_AND_EXCERPT = gql`
-  mutation updateSectionAutoUpdateTitleAndExcerpt(
-    $data: UpdateSectionAutoUpdateTitleAndExcerptInput!
+export const UPDATE_SECTION_AUTO_UPDATE_METADATA = gql`
+  mutation updateSectionAutoUpdateMetadata(
+    $data: UpdateSectionAutoUpdateMetadataInput!
   ) {
-    updateSectionAutoUpdateTitleAndExcerpt(data: $data) {
+    updateSectionAutoUpdateMetadata(data: $data) {
       ...AdminSectionData
     }
   }
