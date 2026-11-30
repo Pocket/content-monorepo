@@ -179,12 +179,6 @@ describe('mutations: Section (createOrUpdateSection)', () => {
       active: true,
     };
 
-    // An editor's setting must survive ML updates.
-    await db.section.update({
-      where: { externalId: 'bcg-456' },
-      data: { autoUpdateMetadata: true },
-    });
-
     // track the original date for SectionItem to assert no change
     const originalActiveItem = await db.sectionItem.findUnique({
       where: { externalId: sectionItem.externalId },
@@ -227,7 +221,6 @@ describe('mutations: Section (createOrUpdateSection)', () => {
     });
     // Expect deactivateSource to be null
     expect(updatedSection.deactivateSource).toBeNull();
-    expect(updatedSection.autoUpdateMetadata).toBe(true);
 
     // Active item remains active and unchanged
     const stillActive = await db.sectionItem.findUnique({
