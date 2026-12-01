@@ -1,5 +1,6 @@
 import { ApolloServer } from '@apollo/server';
 import * as Sentry from '@sentry/node';
+import { GraphQLError } from 'graphql';
 
 import { errorHandler, NotFoundError } from './errors';
 import { sentryPlugin } from './sentryPlugin';
@@ -15,7 +16,7 @@ jest.mock('@sentry/node', () => ({
 }));
 
 const server = new ApolloServer({
-  typeDefs: 'type Query { boom: String, missing: String }',
+  typeDefs: 'type Query { boom: String, missing: String, conflict: String }',
   resolvers: {
     Query: {
       boom: () => {
@@ -23,6 +24,11 @@ const server = new ApolloServer({
       },
       missing: () => {
         throw new NotFoundError('missing');
+      },
+      conflict: () => {
+        throw new GraphQLError('conflict', {
+          extensions: { code: 'ALREADY_SCHEDULED' },
+        });
       },
     },
   },
@@ -52,7 +58,7 @@ describe('sentryPlugin with errorHandler', () => {
   });
 
   it('does not report expected errors', async () => {
-    await server.executeOperation({ query: '{ missing }' });
+    await server.executeOperation({ query: '{ missing conflict }' });
 
     expect(Sentry.captureException).not.toHaveBeenCalled();
   });

@@ -1,24 +1,8 @@
 import { ApolloServerPlugin } from '@apollo/server';
-import { ApolloServerErrorCode } from '@apollo/server/errors';
+import { unwrapResolverError } from '@apollo/server/errors';
 import { serverLogger } from '@pocket-tools/ts-logger';
 import * as Sentry from '@sentry/node';
-
-import { ErrorCode } from './errors';
-
-// Expected errors from bad requests or missing permissions; reporting them
-// would bury real failures.
-const EXPECTED_ERROR_CODES = new Set<string>([
-  ErrorCode.FORBIDDEN,
-  ErrorCode.NOT_FOUND,
-  ErrorCode.UNAUTHENTICATED,
-  ApolloServerErrorCode.BAD_REQUEST,
-  ApolloServerErrorCode.BAD_USER_INPUT,
-  ApolloServerErrorCode.GRAPHQL_PARSE_FAILED,
-  ApolloServerErrorCode.GRAPHQL_VALIDATION_FAILED,
-  ApolloServerErrorCode.OPERATION_RESOLUTION_FAILURE,
-  ApolloServerErrorCode.PERSISTED_QUERY_NOT_FOUND,
-  ApolloServerErrorCode.PERSISTED_QUERY_NOT_SUPPORTED,
-]);
+import { GraphQLError } from 'graphql';
 
 /**
  * Log and report unexpected errors from GraphQL operations to Sentry, tagged
@@ -43,7 +27,10 @@ export const sentryPlugin: ApolloServerPlugin = {
         const userId = headers?.get('userid');
 
         for (const err of ctx.errors) {
-          if (EXPECTED_ERROR_CODES.has(err.extensions.code?.toString())) {
+          // Deliberate GraphQL errors are responses to the caller, such as
+          // bad input or an item that is already scheduled. As in
+          // errorHandler, only other errors are server faults.
+          if (unwrapResolverError(err) instanceof GraphQLError) {
             continue;
           }
 
