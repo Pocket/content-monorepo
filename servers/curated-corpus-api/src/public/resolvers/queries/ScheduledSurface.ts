@@ -1,6 +1,6 @@
 import { ScheduledSurface } from '../../../database/types';
 import { ScheduledSurfaces } from 'content-common';
-import { UserInputError } from '@pocket-tools/apollo-utils';
+import { UserInputError } from '../../../shared/errors';
 
 /**
  * Retrieves a Scheduled Surface (for example, New Tab) for a given GUID.

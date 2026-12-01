@@ -1,4 +1,4 @@
-import { NotFoundError } from '@pocket-tools/apollo-utils';
+import { NotFoundError } from '../../shared/errors';
 import { serverLogger } from '@pocket-tools/ts-logger';
 
 import { PrismaClient } from '.prisma/client';

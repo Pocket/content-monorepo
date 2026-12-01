@@ -1,4 +1,4 @@
-import { AuthenticationError } from '@pocket-tools/apollo-utils';
+import { AuthenticationError } from '../../../../shared/errors';
 import { getScheduledItems as dbGetScheduledItems } from '../../../../database/queries';
 import { ScheduledItemsResult } from '../../../../database/types';
 import { ACCESS_DENIED_ERROR } from '../../../../shared/types';

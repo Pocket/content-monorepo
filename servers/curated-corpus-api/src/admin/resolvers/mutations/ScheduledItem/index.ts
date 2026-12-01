@@ -6,7 +6,7 @@ import {
   AuthenticationError,
   NotFoundError,
   UserInputError,
-} from '@pocket-tools/apollo-utils';
+} from '../../../../shared/errors';
 
 import {
   CuratedCorpusApiErrorCodes,

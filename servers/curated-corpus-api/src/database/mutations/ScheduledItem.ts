@@ -7,7 +7,7 @@ import {
   MoveScheduledItemToBottomInput,
   ScheduledItem,
 } from '../types';
-import { ForbiddenError, NotFoundError } from '@pocket-tools/apollo-utils';
+import { ForbiddenError, NotFoundError } from '../../shared/errors';
 import { isExcludedDomain } from './ExcludedDomain';
 
 /**

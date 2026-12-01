@@ -1,5 +1,5 @@
 import slugify from 'slugify';
-import { UserInputError } from '@pocket-tools/apollo-utils';
+import { UserInputError } from './errors';
 
 /**
  * Generates a slug from a title string.

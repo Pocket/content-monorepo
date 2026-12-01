@@ -1,4 +1,4 @@
-import { UserInputError } from '@pocket-tools/apollo-utils';
+import { UserInputError } from './errors';
 import { ScheduledSurface, ScheduledSurfaces } from 'content-common';
 import { ApprovedItem, CorpusItem } from '../database/types';
 import { ApprovedItemAuthor } from 'content-common';

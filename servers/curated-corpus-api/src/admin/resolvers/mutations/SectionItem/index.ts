@@ -1,4 +1,4 @@
-import { AuthenticationError, NotFoundError } from '@pocket-tools/apollo-utils';
+import { AuthenticationError, NotFoundError } from '../../../../shared/errors';
 
 import {
   createSectionItem as dbCreateSectionItem,
