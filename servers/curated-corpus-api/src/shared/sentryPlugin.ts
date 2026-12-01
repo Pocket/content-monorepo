@@ -1,3 +1,6 @@
+// Adapted from @pocket-tools/apollo-utils 3.5.0:
+// https://github.com/Pocket/apollo-utils/blob/f90011c733a4cd34506b7752b1e56fc08bb82e16/src/plugins/sentryPlugin.ts
+
 import { ApolloServerPlugin } from '@apollo/server';
 import { unwrapResolverError } from '@apollo/server/errors';
 import { serverLogger } from '@pocket-tools/ts-logger';
