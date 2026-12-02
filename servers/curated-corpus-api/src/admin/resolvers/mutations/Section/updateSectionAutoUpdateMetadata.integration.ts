@@ -58,6 +58,7 @@ describe('mutations: Section (updateSectionAutoUpdateMetadata)', () => {
   it.each([true, false])(
     'should set autoUpdateMetadata to %s',
     async (autoUpdateMetadata) => {
+      // Start from the opposite value, so a no-op update fails the test.
       await db.section.update({
         where: { externalId: 'sports' },
         data: { autoUpdateMetadata: !autoUpdateMetadata },

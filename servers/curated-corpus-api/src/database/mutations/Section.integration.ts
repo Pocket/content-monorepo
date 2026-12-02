@@ -221,6 +221,7 @@ describe('Section', () => {
     it.each([true, false])(
       'should set autoUpdateMetadata to %s',
       async (autoUpdateMetadata) => {
+        // Start from the opposite value, so a no-op update fails the test.
         await createSectionHelper(db, {
           externalId: 'sports',
           autoUpdateMetadata: !autoUpdateMetadata,
