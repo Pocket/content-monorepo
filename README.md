@@ -190,8 +190,6 @@ Make sure the `.env` under each service using `prisma` contains the appropriate 
 
 For `curated-corpus-api`: `DATABASE_URL=mysql://root:@localhost:3306/curation_corpus?connect_timeout=300`
 
-For `collection-api`: `DATABASE_URL=mysql://root:@localhost:3306/collections?connect_timeout=300`
-
 Run:
 
 ```
@@ -228,11 +226,6 @@ There are two command line operations associated with Syncpack:
 ## Tracing (Servers Only - WIP)
 
 We leverage [Pocket's tracing package](https://www.npmjs.com/package/@pocket-tools/tracing) to perform traces in our `server` applications:
-
-- Collection API
-
-  - [Unleash feature flag](https://featureflags.getpocket.dev/projects/default/features/perm.content.tracing.collections) (Dev)
-  - [Unleash feature flag](https://featureflags.readitlater.com/projects/default/features/perm.content.tracing.collections) (Prod)
 
 - Curated Corpus API (coming soon)
 
@@ -281,7 +274,6 @@ Local tracing is enabled by default and sends trace data to a Grafana Docker ima
 
 ### Servers
 
-[![Collection API](https://github.com/Pocket/content-monorepo/actions/workflows/collection-api.yml/badge.svg)](https://github.com/Pocket/content-monorepo/actions/workflows/collection-api.yml)  
 [![Curated Corpus API](https://github.com/Pocket/content-monorepo/actions/workflows/curated-corpus-api.yml/badge.svg)](https://github.com/Pocket/content-monorepo/actions/workflows/curated-corpus-api.yml)  
 
 ### Lambdas
