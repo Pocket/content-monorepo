@@ -33,6 +33,7 @@ import { getSectionsWithSectionItems } from './queries/Section';
 import {
   createOrUpdateSection,
   disableEnableSection,
+  updateSectionAutoUpdateMetadata,
   createCustomSection,
   deleteCustomSection,
   updateCustomSection,
@@ -143,6 +144,7 @@ export const resolvers = {
     updateSectionItem: updateSectionItem,
     removeSectionItem: removeSectionItem,
     disableEnableSection: disableEnableSection,
+    updateSectionAutoUpdateMetadata: updateSectionAutoUpdateMetadata,
     createCustomSection: createCustomSection,
     deleteCustomSection: deleteCustomSection,
     updateCustomSection: updateCustomSection,

@@ -13,12 +13,14 @@ import { titleToSlug, resolveSlugCollisions } from '../../shared/slugify';
  * @param isPublicContext
  * @param scheduledSurfaceGuid
  * @param createSource - optional filter to query by createSource (ML or MANUAL)
+ * @param autoUpdateMetadata - optional filter to query by autoUpdateMetadata
  */
 export async function getSectionsWithSectionItems(
   db: PrismaClient,
   isPublicContext: boolean,
   scheduledSurfaceGuid: string,
   createSource?: 'ML' | 'MANUAL',
+  autoUpdateMetadata?: boolean,
 ): Promise<Section[]> {
   const currentDate = DateTime.utc().startOf('day').toJSDate();
 
@@ -47,6 +49,9 @@ export async function getSectionsWithSectionItems(
       active: true,
       ...(isPublicContext && filterLiveSections),
       ...(createSource ? { createSource } : {}),
+      ...(typeof autoUpdateMetadata === 'boolean'
+        ? { autoUpdateMetadata }
+        : {}),
     },
     include: {
       sectionItems: {

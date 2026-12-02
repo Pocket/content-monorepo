@@ -145,6 +145,11 @@ export type DisableEnableSectionApiInput = {
   disabled: boolean;
 };
 
+export type UpdateSectionAutoUpdateMetadataApiInput = {
+  externalId: string;
+  autoUpdateMetadata: boolean;
+};
+
 export type CreateSectionItemApiInput = {
   sectionExternalId: string;
   approvedItemExternalId: string;

@@ -8,6 +8,7 @@ import {
   createSection as dbCreateSection,
   updateSection as dbUpdateSection,
   disableEnableSection as dbDisableEnableSection,
+  updateSectionAutoUpdateMetadata as dbUpdateSectionAutoUpdateMetadata,
   createCustomSection as dbCreateCustomSection,
   deleteCustomSection as dbDeleteCustomSection,
   updateCustomSection as dbUpdateCustomSection,
@@ -123,6 +124,47 @@ export async function disableEnableSection(
   };
 
   context.emitSectionEvent(SectionEventType.UPDATE_SECTION, sectionForEvents);
+
+  return updatedSection;
+}
+
+/**
+ * Turn automatic metadata updates on or off for a Section.
+ *
+ * @param parent
+ * @param data
+ * @param context
+ */
+export async function updateSectionAutoUpdateMetadata(
+  parent,
+  { data },
+  context: IAdminContext,
+): Promise<Section> {
+  const section = await context.db.section.findUnique({
+    where: { externalId: data.externalId },
+  });
+
+  if (!section) {
+    throw new NotFoundError(
+      `Cannot update the section: Section with id "${data.externalId}" does not exist.`,
+    );
+  }
+
+  // Check if the user can execute this mutation.
+  if (
+    !context.authenticatedUser.canWriteToSurface(section.scheduledSurfaceGuid)
+  ) {
+    throw new AuthenticationError(ACCESS_DENIED_ERROR);
+  }
+
+  const updatedSection = await dbUpdateSectionAutoUpdateMetadata(
+    context.db,
+    data,
+  );
+
+  context.emitSectionEvent(SectionEventType.UPDATE_SECTION, {
+    section: updatedSection,
+  });
 
   return updatedSection;
 }

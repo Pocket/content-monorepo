@@ -58,6 +58,7 @@ const mockSectionItem: SectionItem = {
     endDate: null,
     followable: true,
     allowAds: true,
+    autoUpdateMetadata: false,
   },
   approvedItem: {
     id: 123,

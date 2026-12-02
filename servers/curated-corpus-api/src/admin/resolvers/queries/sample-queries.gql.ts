@@ -156,9 +156,17 @@ export const GET_OPEN_GRAPH_FIELDS = gql`
 `;
 
 export const GET_SECTIONS_WITH_SECTION_ITEMS = gql`
-  query GetSectionsWithSectionItems($scheduledSurfaceGuid: ID!, $createSource: ActivitySource){
-      getSectionsWithSectionItems(scheduledSurfaceGuid: $scheduledSurfaceGuid, createSource: $createSource) {
-        ...AdminSectionData
+  query GetSectionsWithSectionItems(
+    $scheduledSurfaceGuid: ID!
+    $createSource: ActivitySource
+    $autoUpdateMetadata: Boolean
+  ) {
+    getSectionsWithSectionItems(
+      scheduledSurfaceGuid: $scheduledSurfaceGuid
+      createSource: $createSource
+      autoUpdateMetadata: $autoUpdateMetadata
+    ) {
+      ...AdminSectionData
     }
   }
   ${AdminSectionData}

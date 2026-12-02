@@ -54,6 +54,7 @@ export const AdminSectionData = gql`
         createdAt
         updatedAt
         status
+        autoUpdateMetadata
         startDate
         endDate
         description

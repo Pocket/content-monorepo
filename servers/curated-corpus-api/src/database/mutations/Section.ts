@@ -1,5 +1,5 @@
 import { PrismaClient, Prisma } from '.prisma/client';
-import { CreateCustomSectionInput, CreateSectionInput, DisableEnableSectionInput, UpdateCustomSectionInput, Section } from '../types';
+import { CreateCustomSectionInput, CreateSectionInput, DisableEnableSectionInput, UpdateCustomSectionInput, UpdateSectionAutoUpdateMetadataInput, Section } from '../types';
 import { ActivitySource } from 'content-common';
 import { generateSectionSlug } from '../queries/Section';
 
@@ -142,6 +142,39 @@ export async function disableEnableSection(
         }
       }
     }
+  });
+}
+
+/**
+ * This mutation turns automatic metadata updates on or off for a Section.
+ *
+ * @param db
+ * @param data
+ * @returns Section
+ */
+export async function updateSectionAutoUpdateMetadata(
+  db: PrismaClient,
+  data: UpdateSectionAutoUpdateMetadataInput,
+): Promise<Section> {
+  const { externalId, autoUpdateMetadata } = data;
+
+  return await db.section.update({
+    where: { externalId },
+    data: { autoUpdateMetadata },
+    include: {
+      sectionItems: {
+        where: { active: true },
+        include: {
+          approvedItem: {
+            include: {
+              authors: {
+                orderBy: [{ sortOrder: 'asc' }],
+              },
+            },
+          },
+        },
+      },
+    },
   });
 }
 

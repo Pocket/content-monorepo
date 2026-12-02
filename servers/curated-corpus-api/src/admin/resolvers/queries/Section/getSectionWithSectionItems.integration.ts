@@ -286,6 +286,33 @@ describe('queries: Section (getSectionsWithSectionItems)', () => {
     expect(manualResult.body.data?.getSectionsWithSectionItems[0].createSource).toEqual('MANUAL');
   });
 
+  it('should filter sections by autoUpdateMetadata when provided', async () => {
+    await createSectionHelper(db, {
+      externalId: 'sports',
+      createSource: ActivitySource.ML,
+      scheduledSurfaceGuid: ScheduledSurfacesEnum.NEW_TAB_EN_US,
+      active: true,
+      disabled: false,
+      autoUpdateMetadata: true,
+    });
+
+    const result = await request(app)
+      .post(graphQLUrl)
+      .set(headers)
+      .send({
+        query: print(GET_SECTIONS_WITH_SECTION_ITEMS),
+        variables: {
+          scheduledSurfaceGuid: 'NEW_TAB_EN_US',
+          autoUpdateMetadata: true,
+        },
+      });
+
+    expect(result.body.errors).toBeUndefined();
+    // Only the new section has the setting on; the 3 from beforeEach do not.
+    const sections = result.body.data?.getSectionsWithSectionItems;
+    expect(sections.map((s) => s.externalId)).toEqual(['sports']);
+  });
+
   it('should return custom section fields', async () => {
     // Create a custom section with description, heroTitle, and heroDescription
     // Use yesterday's date to ensure the section is LIVE (not SCHEDULED)

@@ -43,6 +43,7 @@ const mockSection: Section = {
   endDate: new Date('2024-12-31'),
   followable: true,
   allowAds: true,
+  autoUpdateMetadata: false,
 };
 
 const sectionEventData: SectionPayload = {
@@ -71,6 +72,7 @@ const sectionEventContextData = {
   end_date: getUnixTimestamp(mockSection.endDate),
   followable: mockSection.followable,
   allow_ads: mockSection.allowAds,
+  auto_update_metadata: mockSection.autoUpdateMetadata,
 };
 
 function assertValidSnowplowSectionEvents(data) {
@@ -201,6 +203,7 @@ describe('SectionSnowplowHandler', () => {
         endDate: null,
         followable: true,
         allowAds: true,
+        autoUpdateMetadata: false,
       };
 
       emitter.emit(SectionEventType.CREATE_SECTION, {

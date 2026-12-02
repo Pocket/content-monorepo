@@ -145,6 +145,11 @@ export type DisableEnableSectionInput = {
   disabled: boolean;
 };
 
+export type UpdateSectionAutoUpdateMetadataInput = {
+  externalId: string;
+  autoUpdateMetadata: boolean;
+};
+
 export type CreateCustomSectionInput = {
   title: string;
   description: string;
