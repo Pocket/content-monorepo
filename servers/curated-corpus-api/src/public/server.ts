@@ -7,7 +7,8 @@ import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin
 import { ApolloServerPluginUsageReportingDisabled } from '@apollo/server/plugin/disabled';
 import responseCachePlugin from '@apollo/server-plugin-response-cache';
 
-import { errorHandler, sentryPlugin } from '@pocket-tools/apollo-utils';
+import { errorHandler } from '../shared/errors';
+import { sentryPlugin } from '../shared/sentryPlugin';
 
 import { IPublicContext } from './context';
 import { schema } from './schema';

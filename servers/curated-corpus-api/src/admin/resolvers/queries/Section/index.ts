@@ -1,4 +1,4 @@
-import { AuthenticationError } from '@pocket-tools/apollo-utils';
+import { AuthenticationError } from '../../../../shared/errors';
 
 import {
   getSectionsWithSectionItems as dbGetSectionsWithSectionItems

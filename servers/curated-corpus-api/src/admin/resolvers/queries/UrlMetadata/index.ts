@@ -1,4 +1,4 @@
-import { UserInputError } from '@pocket-tools/apollo-utils';
+import { UserInputError } from '../../../../shared/errors';
 
 import { UrlMetadata } from 'content-common';
 

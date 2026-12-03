@@ -1,5 +1,5 @@
 import { GraphQLError } from 'graphql';
-import { ForbiddenError, UserInputError } from '@pocket-tools/apollo-utils';
+import { ForbiddenError, UserInputError } from '../../shared/errors';
 import { PrismaClient } from '.prisma/client';
 
 import {

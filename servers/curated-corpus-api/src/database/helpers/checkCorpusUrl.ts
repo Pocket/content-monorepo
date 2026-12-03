@@ -1,4 +1,4 @@
-import { UserInputError } from '@pocket-tools/apollo-utils';
+import { UserInputError } from '../../shared/errors';
 import { PrismaClient } from '.prisma/client';
 
 /**

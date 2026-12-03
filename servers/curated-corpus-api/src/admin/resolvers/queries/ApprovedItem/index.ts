@@ -2,7 +2,7 @@ import { Connection } from '@devoxa/prisma-relay-cursor-connection';
 import {
   AuthenticationError,
   UserInputError,
-} from '@pocket-tools/apollo-utils';
+} from '../../../../shared/errors';
 import config from '../../../../config';
 import {
   getApprovedItems as dbGetApprovedItems,

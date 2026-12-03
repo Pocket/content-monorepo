@@ -12,7 +12,7 @@ import {
   scheduledSurfaceAllowedValues,
 } from '../../shared/utils';
 import { groupBy } from '../../shared/utils';
-import { UserInputError } from '@pocket-tools/apollo-utils';
+import { UserInputError } from '../../shared/errors';
 
 
 /**

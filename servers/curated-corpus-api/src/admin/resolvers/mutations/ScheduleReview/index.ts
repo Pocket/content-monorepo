@@ -4,7 +4,7 @@ import { CuratedCorpusApiErrorCodes } from 'content-common';
 import {
   AuthenticationError,
   UserInputError,
-} from '@pocket-tools/apollo-utils';
+} from '../../../../shared/errors';
 
 import { IAdminContext } from '../../../context';
 import { createScheduleReview as dbCreateScheduleReview } from '../../../../database/mutations';

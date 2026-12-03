@@ -1,5 +1,5 @@
 import { getTrustedDomain } from '../../../../database/mutations/TrustedDomain';
-import { AuthenticationError } from '@pocket-tools/apollo-utils';
+import { AuthenticationError } from '../../../../shared/errors';
 import { ACCESS_DENIED_ERROR } from '../../../../shared/types';
 
 /**

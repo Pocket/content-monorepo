@@ -1,7 +1,7 @@
 import {
   AuthenticationError,
   UserInputError,
-} from '@pocket-tools/apollo-utils';
+} from '../../../../shared/errors';
 import { RejectedCuratedCorpusItem } from '.prisma/client';
 import { createRejectedItem as dbCreateRejectedItem } from '../../../../database/mutations';
 import {
