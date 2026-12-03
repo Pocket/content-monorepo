@@ -17,6 +17,7 @@ export interface CreateSectionHelperOptionalInput {
   heroDescription?: string;
   startDate?: Date;
   endDate?: Date;
+  autoUpdateMetadata?: boolean;
 }
 
 // create an array of scheduled surface guids for random selection

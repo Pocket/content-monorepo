@@ -31,6 +31,7 @@ export async function getSectionsWithSectionItems(
     context.db, 
     false, 
     args.scheduledSurfaceGuid,
-    args.createSource
+    args.createSource,
+    args.autoUpdateMetadata,
   );
 }

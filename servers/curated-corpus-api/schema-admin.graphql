@@ -618,6 +618,18 @@ input DisableEnableSectionInput {
   disabled: Boolean!
 }
 
+"""
+Input data for turning automatic metadata updates on or off for a Section
+"""
+input UpdateSectionAutoUpdateMetadataInput {
+  externalId: ID!
+  """
+  Whether the crawler updates the metadata, currently the title and excerpt,
+  of this Section's items when the publisher revises them.
+  """
+  autoUpdateMetadata: Boolean!
+}
+
 extend type Section {
   """
   Indicates whether or not a Section is fully disabled from display on NewTab. Can only  be controlled
@@ -646,6 +658,11 @@ extend type Section {
   Format: YYYY-MM-DD.
   """
   endDate: Date
+  """
+  Whether the crawler updates the metadata, currently the title and excerpt,
+  of this Section's items when the publisher revises them.
+  """
+  autoUpdateMetadata: Boolean!
 }
 
 extend type SectionItem {
@@ -1325,6 +1342,7 @@ type Query {
   getSectionsWithSectionItems(
     scheduledSurfaceGuid: ID!
     createSource: ActivitySource
+    autoUpdateMetadata: Boolean
   ): [Section!]!
 
   """
@@ -1422,6 +1440,13 @@ type Mutation {
   Disables or enables a Section. Can only be done from the admin tool.
   """
   disableEnableSection(data: DisableEnableSectionInput!): Section!
+
+  """
+  Turns automatic metadata updates on or off for a Section.
+  """
+  updateSectionAutoUpdateMetadata(
+    data: UpdateSectionAutoUpdateMetadataInput!
+  ): Section!
 
   """
   Creates a new custom editorial section entity.
