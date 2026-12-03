@@ -42,6 +42,10 @@ export function getPublicServer(
     plugins,
     introspection: true,
     formatError: errorHandler,
+    // Keep AS4's 200 for variable coercion errors, such as invalid Date or
+    // NonNegativeInt values. With a 400, the admin-api gateway replaces
+    // BAD_USER_INPUT with "400: Bad Request".
+    status400ForVariableCoercionErrors: false,
   });
 }
 
