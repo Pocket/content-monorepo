@@ -4,14 +4,13 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-
 importers:
 
   .:
     dependencies:
       dotenv-cli:
         specifier: latest
-        version: 8.0.0
+        version: 11.1.0
     devDependencies:
       syncpack:
         specifier: ^13.0.0
@@ -643,8 +642,8 @@ importers:
         specifier: ^3.523.0
         version: 3.821.0
       '@faker-js/faker':
-        specifier: 8.4.1
-        version: 8.4.1
+        specifier: 10.5.0
+        version: 10.5.0
       '@types/graphql-upload':
         specifier: 8.0.12
         version: 8.0.12
@@ -699,6 +698,7 @@ packages:
   '@apollo/federation-internals@2.9.0':
     resolution: {integrity: sha512-zvz0nJpfblxAWzphlFtyqUswidIWOf7Vcj4YuPaUlXpOG7VZ0fWyTupPQsj0HeTkAAy3FzCItVHLzn4+I2H/YA==}
     engines: {node: '>=14.15.0'}
+    deprecated: This package is in maintenance mode and will not receive new features. Starting with Apollo Federation 2.15, composition and query planning are implemented natively in Rust (https://crates.io/crates/apollo-federation) and developed in https://github.com/apollographql/router. See https://www.apollographql.com/docs/graphos/resources/runtime-release-lifecycle for supported versions.
     peerDependencies:
       graphql: ^16.5.0
 
@@ -1437,9 +1437,9 @@ packages:
     resolution: {integrity: sha512-d9zaMRSTIKDLhctzH12MtXvJKSSUhaHcjV+2Z+GK+EEY7XKpP5yR4x+N3TAcHTcu963nIr+TMcCb4DBCYX1z6Q==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@faker-js/faker@8.4.1':
-    resolution: {integrity: sha512-XQ3cU+Q8Uqmrbf2e0cIC/QN43sTBSC8KF12u29Mb47tWrt2hAgBXSgpZMj4Ao8Uk0iJcU99QsOCaIL8934obCg==}
-    engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0, npm: '>=6.14.13'}
+  '@faker-js/faker@10.5.0':
+    resolution: {integrity: sha512-bsxD8WLS5lIj7aaoCx1YJkktqYj5vlBUE6HWzu2Q51ksrGJ0H737ECCKlFU7Yf8Br45z9t99frBp/J7kzbMPAg==}
+    engines: {node: ^20.19.0 || ^22.13.0 || ^23.5.0 || >=24.0.0, npm: '>=10'}
 
   '@fastify/otel@0.16.0':
     resolution: {integrity: sha512-2304BdM5Q/kUvQC9qJO1KZq3Zn1WWsw+WWkVmFEaj1UE2hEIiuFqrPeglQOwEtw/ftngisqfQ3v70TWMmwhhHA==}
@@ -1919,6 +1919,7 @@ packages:
   '@opentelemetry/sdk-trace-base@2.5.1':
     resolution: {integrity: sha512-iZH3Gw8cxQn0gjpOjJMmKLd9GIaNh/E3v3ST67vyzLSxHBs14HsG4dy7jMYyC5WXGdBVEcM7U/XTF5hCQxjDMw==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
@@ -2783,6 +2784,48 @@ packages:
     resolution: {integrity: sha512-9RMXwQF8knsZvfv9tdi+4D/j7dMG28X/wMJ8Jj6eOHyHWwDW4ngQJcqEczSsqIKKjFiLFr40Mnr7a5ulDD3vmw==}
     engines: {node: ^18.18.0 || >=20.0.0}
 
+  '@typescript/typescript-darwin-arm64@7.2.0-dev.20261209.1':
+    resolution: {integrity: sha512-ANTAdCysFHjlzni+p53idFDLXY5328ivsawngCGpkz4Y6KKMV9M2+b2Q11krL7CddUtSg8rGtWE7gM27ubn/0w==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@typescript/typescript-darwin-x64@7.2.0-dev.20261209.1':
+    resolution: {integrity: sha512-m6b+ck2POlRbZjzoexSjILs+rJWx6+quoCU25LWIifg7kUJOzj8GcfUdjkhZSgL03LpgPorkBpI50TP08Fb1Iw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@typescript/typescript-linux-arm64@7.2.0-dev.20261209.1':
+    resolution: {integrity: sha512-1N5gj33JMrk8i89zDB0obBwND+asAD8V+QwJpyOT9T7p7PA+FW1AgXL3WSK7i9XzyoeO822YXQLURzZDFpwXWA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@typescript/typescript-linux-arm@7.2.0-dev.20261209.1':
+    resolution: {integrity: sha512-xKxtccSoHzEmubAV+jJ2j+M1Wgbug6MERPQzjI6o01cHhWxwHieGWMI4kOLhGDK+fXlS7BGjcsDC3uQAzbZGyw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm]
+    os: [linux]
+
+  '@typescript/typescript-linux-x64@7.2.0-dev.20261209.1':
+    resolution: {integrity: sha512-9Db/h2UQ+BdD4CFtk2yO1tZT2LbVQsoMdpkI+35RkKf9xj0c8u9LJo475JOjdhIq8ccbI8Mt+zg4cAIFqpMfVw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+
+  '@typescript/typescript-win32-arm64@7.2.0-dev.20261209.1':
+    resolution: {integrity: sha512-/qhlVM6EhGe4rRrJm7URU9s1XdS/eEgx9fCT/POtitDWgjxdJPJtAQ1NkFG590Uf/Yx4MVXjtINYr8Vqh7a74g==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@typescript/typescript-win32-x64@7.2.0-dev.20261209.1':
+    resolution: {integrity: sha512-rRFec0SvS2UWNEWV1zijHZzMYUtrx5ixii1vNScB0PsnHlZJnZpnKXw/wBuwuHykwJWJx9xCjJ1+ulaiSf0uIQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [win32]
+
   '@ungap/structured-clone@1.3.0':
     resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
     deprecated: Potential CWE-502 - Update to 1.3.1 or higher
@@ -2911,6 +2954,7 @@ packages:
   '@xmldom/xmldom@0.8.10':
     resolution: {integrity: sha512-2WALfTl4xo2SkGCYRt6rDTFfk9R1czmBvUQy12gK2KuRKIpWEhcbbzy8EZXtz/jkRqHX8bFEc6FC1HjX4TUWYw==}
     engines: {node: '>=10.0.0'}
+    deprecated: this version has critical issues, please update to the latest version
 
   accepts@2.0.0:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
@@ -3720,12 +3764,12 @@ packages:
   domino@2.1.6:
     resolution: {integrity: sha512-3VdM/SXBZX2omc9JF9nOPCtDaYQ67BGp5CoLpIQlO2KCAPETs8TcDHacF26jXadGbvUteZzRTeos2fhID5+ucQ==}
 
-  dotenv-cli@8.0.0:
-    resolution: {integrity: sha512-aLqYbK7xKOiTMIRf1lDPbI+Y+Ip/wo5k3eyp6ePysVaSqbyxjyK3dK35BTxG+rmd7djf5q2UPs4noPNH+cj0Qw==}
+  dotenv-cli@11.1.0:
+    resolution: {integrity: sha512-YUBODAS0puvSc9bGdu07o1GSouVn63xDazqZqvT99Hta4nPqZ1jTdBcz12dDdxSC9jYbVlpWlnu0IJaMR8TIEQ==}
     hasBin: true
 
-  dotenv-expand@10.0.0:
-    resolution: {integrity: sha512-GopVGCpVS1UKH75VKHGuQFqS1Gusej0z4FyQkPdwjil2gNIv+LNsqBlboOzpJFZKVT95GkCyWJbBSdFEFUWI2A==}
+  dotenv-expand@12.0.3:
+    resolution: {integrity: sha512-uc47g4b+4k/M/SeaW1y4OApx+mtLWl92l5LMPP0GNXctZqELk+YGgOPIIC5elYmUH4OuoK3JLhuRUYegeySiFA==}
     engines: {node: '>=12'}
 
   dotenv@16.0.3:
@@ -3734,6 +3778,10 @@ packages:
 
   dotenv@16.4.5:
     resolution: {integrity: sha512-ZmdL2rui+eB2YwhsWzjInR8LldtZHGDoQ1ugH85ppHKwpUHL7j7rN0Ti9NCnGiQbhaZ11FpR+7ao1dNsmduNUg==}
+    engines: {node: '>=12'}
+
+  dotenv@17.4.2:
+    resolution: {integrity: sha512-nI4U3TottKAcAD9LLud4Cb7b2QztQMUEfHbvhTH09bqXTxnSie8WnjPALV/WMCrJZ6UV/qHJ6L03OqO3LcdYZw==}
     engines: {node: '>=12'}
 
   downlevel-dts@0.11.0:
@@ -6840,9 +6888,9 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  typescript@6.0.0-dev.20260305:
-    resolution: {integrity: sha512-JCpaEoo18VAXaQRsvdMLhwExx3k8QoryqWFTJXIvl3zkyVr5Gybd9Ap8mLatOP1RGfiUSYA7cW/mISZGBoBrbw==}
-    engines: {node: '>=14.17'}
+  typescript@7.2.0-dev.20261209.1:
+    resolution: {integrity: sha512-4VaI3HZHQ3wUX+vq9VnoR0OGszFxMR0l1eCkzV0LYkWNVUnzb5Mzzp3rGWvtbT6IaFPNNFkXeRqdfhvK9pmXnw==}
+    engines: {node: '>=16.20.0'}
     hasBin: true
 
   typia@7.6.4:
@@ -6917,15 +6965,17 @@ packages:
 
   uuid@3.4.0:
     resolution: {integrity: sha512-HjSDRw6gZE5JMggctHBcjVak08+KEVhSIiDzFnT9S9aegmp85S/bReBVTb4QTFaRNptJ9kuYaNhnbNEOkbKb/A==}
-    deprecated: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   uuid@8.3.2:
     resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   uuid@9.0.1:
     resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   v8-compile-cache-lib@3.0.1:
@@ -8351,7 +8401,7 @@ snapshots:
 
   '@eslint/js@8.57.1': {}
 
-  '@faker-js/faker@8.4.1': {}
+  '@faker-js/faker@10.5.0': {}
 
   '@fastify/otel@0.16.0(@opentelemetry/api@1.9.0)':
     dependencies:
@@ -10231,6 +10281,27 @@ snapshots:
       '@typescript-eslint/types': 7.3.1
       eslint-visitor-keys: 3.4.3
 
+  '@typescript/typescript-darwin-arm64@7.2.0-dev.20261209.1':
+    optional: true
+
+  '@typescript/typescript-darwin-x64@7.2.0-dev.20261209.1':
+    optional: true
+
+  '@typescript/typescript-linux-arm64@7.2.0-dev.20261209.1':
+    optional: true
+
+  '@typescript/typescript-linux-arm@7.2.0-dev.20261209.1':
+    optional: true
+
+  '@typescript/typescript-linux-x64@7.2.0-dev.20261209.1':
+    optional: true
+
+  '@typescript/typescript-win32-arm64@7.2.0-dev.20261209.1':
+    optional: true
+
+  '@typescript/typescript-win32-x64@7.2.0-dev.20261209.1':
+    optional: true
+
   '@ungap/structured-clone@1.3.0': {}
 
   '@unrs/resolver-binding-android-arm-eabi@1.9.2':
@@ -11245,24 +11316,28 @@ snapshots:
 
   domino@2.1.6: {}
 
-  dotenv-cli@8.0.0:
+  dotenv-cli@11.1.0:
     dependencies:
       cross-spawn: 7.0.6
-      dotenv: 16.4.5
-      dotenv-expand: 10.0.0
+      dotenv: 17.4.2
+      dotenv-expand: 12.0.3
       minimist: 1.2.8
 
-  dotenv-expand@10.0.0: {}
+  dotenv-expand@12.0.3:
+    dependencies:
+      dotenv: 16.4.5
 
   dotenv@16.0.3: {}
 
   dotenv@16.4.5: {}
 
+  dotenv@17.4.2: {}
+
   downlevel-dts@0.11.0:
     dependencies:
       semver: 7.7.2
       shelljs: 0.8.5
-      typescript: 6.0.0-dev.20260305
+      typescript: 7.2.0-dev.20261209.1
 
   drange@1.1.1: {}
 
@@ -15053,7 +15128,15 @@ snapshots:
 
   typescript@5.6.2: {}
 
-  typescript@6.0.0-dev.20260305: {}
+  typescript@7.2.0-dev.20261209.1:
+    optionalDependencies:
+      '@typescript/typescript-darwin-arm64': 7.2.0-dev.20261209.1
+      '@typescript/typescript-darwin-x64': 7.2.0-dev.20261209.1
+      '@typescript/typescript-linux-arm': 7.2.0-dev.20261209.1
+      '@typescript/typescript-linux-arm64': 7.2.0-dev.20261209.1
+      '@typescript/typescript-linux-x64': 7.2.0-dev.20261209.1
+      '@typescript/typescript-win32-arm64': 7.2.0-dev.20261209.1
+      '@typescript/typescript-win32-x64': 7.2.0-dev.20261209.1
 
   typia@7.6.4(@samchon/openapi@2.5.3)(typescript@5.6.2):
     dependencies:
