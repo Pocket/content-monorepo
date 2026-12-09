@@ -1,15 +1,17 @@
-import { ApolloServer } from '@apollo/server';
+import { ApolloServer, HeaderMap } from '@apollo/server';
 import * as Sentry from '@sentry/node';
 import { GraphQLError } from 'graphql';
 
 import { errorHandler, NotFoundError } from './errors';
 import { sentryPlugin } from './sentryPlugin';
 
+const mockSetTag = jest.fn();
+
 jest.mock('@sentry/node', () => ({
   captureException: jest.fn(),
   withScope: (callback: (scope: unknown) => void) =>
     callback({
-      setTag: jest.fn(),
+      setTag: mockSetTag,
       setExtra: jest.fn(),
       addBreadcrumb: jest.fn(),
     }),
@@ -42,9 +44,18 @@ describe('sentryPlugin with errorHandler', () => {
   });
 
   it('reports and masks unexpected errors', async () => {
-    const response = await server.executeOperation({ query: '{ boom }' });
+    const response = await server.executeOperation({
+      query: '{ boom }',
+      http: {
+        method: 'POST',
+        headers: new HeaderMap([['x-amzn-trace-id', 'Root=1-abc']]),
+        search: '',
+        body: undefined,
+      },
+    });
 
     expect(Sentry.captureException).toHaveBeenCalledTimes(1);
+    expect(mockSetTag).toHaveBeenCalledWith('traceId', 'Root=1-abc');
     expect(response.body).toMatchObject({
       singleResult: {
         errors: [

@@ -26,7 +26,7 @@ export const sentryPlugin: ApolloServerPlugin = {
         const operationVariables = JSON.stringify(ctx.request.variables);
         const headers = ctx.request.http?.headers;
         const requestId = headers?.get('x-graph-request-id');
-        const traceId = headers?.get('x-amzn-trace');
+        const traceId = headers?.get('x-amzn-trace-id');
         const userId = headers?.get('userid');
 
         for (const err of ctx.errors) {
