@@ -100,10 +100,4 @@ export default {
     serviceName: 'curated-corpus-api',
     url: process.env.OTLP_COLLECTOR_URL || 'http://localhost:4318',
   },
-  unleash: {
-    clientKey: process.env.UNLEASH_KEY || 'unleash-key-fake',
-    endpoint: process.env.UNLEASH_ENDPOINT || 'http://localhost:4242/api',
-    refreshInterval: 60 * 1000, // ms
-    timeout: 2 * 1000, // ms
-  },
 };

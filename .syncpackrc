@@ -20,7 +20,7 @@
       "dependencyTypes": [
         "!dev"
       ],
-      "pinVersion": "3.529.1",
+      "pinVersion": "3.1192.0",
       "label": "AWS SDK dependencies should all have the same version"
     },
     {
