@@ -1,0 +1,36 @@
+name: 'Re-usable Test Integrations'
+on:
+  workflow_call:
+    inputs:
+      scope:
+        description: 'Turbo Repo scope to run tests for'
+        required: true
+        type: string
+
+jobs:
+  # naming this main, so that when this is called in Github Actions UI it shows up as:
+  # Service/test-integrations/main
+  main:
+    runs-on: ubuntu-latest
+    env:
+      # snowplow micro in docker-compose.yml needs this to validate our events
+      SNOWPLOW_IGLU_API_KEY: ${{ secrets.SNOWPLOW_PROD_API_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Kick off starting docker compose first, since it can take a bit and can run in the background
+      - name: Start Docker Compose services
+        run: docker compose up -d
+
+      # While we wait for docker compose to be healthy we install node and needed packages for this service
+      - name: Install pnpm & node
+        uses: pocket/pocket-monorepo/.github/actions/install-pnpm-and-node@main
+        with:
+          scope: ${{ inputs['scope'] }}
+
+      - name: Wait for services to be healthy
+        run: docker compose up --wait
+
+      - name: Run service integration tests
+        run: pnpm run test-integrations --filter=${{ inputs['scope'] }}

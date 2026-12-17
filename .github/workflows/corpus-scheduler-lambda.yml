@@ -8,6 +8,7 @@ on:
       - 'lambdas/corpus-scheduler-lambda/**'
       - 'pnpm-lock.yaml'
       - '.github/workflows/corpus-scheduler-lambda.yml'
+      - '.github/workflows/reuse-test-integrations.yml'
   push:
     branches:
       - main
@@ -18,11 +19,11 @@ on:
       - 'lambdas/corpus-scheduler-lambda/**'
       - 'pnpm-lock.yaml'
       - '.github/workflows/corpus-scheduler-lambda.yml'
+      - '.github/workflows/reuse-test-integrations.yml'
 jobs:
   test-integrations:
     if: github.event_name == 'pull_request'
-    # this will reference the file below on the main branch.
-    uses: pocket/pocket-monorepo/.github/workflows/reuse-test-integrations.yml@main
+    uses: ./.github/workflows/reuse-test-integrations.yml
     with:
       scope: corpus-scheduler-aws_lambda
     secrets: inherit
