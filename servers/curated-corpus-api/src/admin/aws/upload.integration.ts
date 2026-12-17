@@ -14,7 +14,7 @@ const testFilePath = __dirname + '/test-image.jpeg';
 // Port is not used in CircleCI, so make it optional in the regex.
 // Also, AWS Upload turns the test file in CircleCI into a PNG.
 export const integrationTestsS3UrlPattern = new RegExp(
-  `^http://localhost?/${config.aws.s3.bucket}/.+.(jpeg|png)$`,
+  `^http://localhost(:4566)?/${config.aws.s3.bucket}/.+.(jpeg|png)$`,
 );
 
 function expectSuccessfulUpload(url: string) {
