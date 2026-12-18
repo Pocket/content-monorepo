@@ -43,7 +43,11 @@ services:
       retries: 60
 
   snowplow:
-    image: pocket/snowplow-micro:prod
+    image: snowplow/snowplow-micro:4.7.1
+    # validates our com.pocket events against the prod Iglu schema registry
+    environment:
+      MICRO_IGLU_REGISTRY_URL: https://com-getpocket-prod.iglu.snplow.net/api
+      MICRO_IGLU_API_KEY: ${SNOWPLOW_IGLU_API_KEY}
     healthcheck:
       test: ['CMD', 'bash', '-c', 'curl -sf localhost:9090/micro/all']
       interval: 5s
