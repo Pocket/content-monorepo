@@ -11,6 +11,12 @@ jobs:
   # naming this main, so that when this is called in Github Actions UI it shows up as:
   # Service/test-integrations/main
   main:
+    # No Docker Hub login needed for public images. From
+    # https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/run-jobs-in-a-container:
+    # "Docker Hub normally imposes rate limits on both push and pull operations
+    # which will affect jobs on self-hosted runners. However, GitHub-hosted
+    # runners are not subject to these limits based on an agreement between
+    # GitHub and Docker."
     runs-on: ubuntu-latest
     env:
       # snowplow micro in docker-compose.yml needs this to validate our events
