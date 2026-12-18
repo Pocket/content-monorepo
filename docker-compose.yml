@@ -43,7 +43,7 @@ services:
       retries: 60
 
   snowplow:
-    image: snowplow/snowplow-micro:4.0.0
+    image: snowplow/snowplow-micro:4.7.1
     # validates our com.pocket events against the prod Iglu schema registry
     environment:
       MICRO_IGLU_REGISTRY_URL: https://com-getpocket-prod.iglu.snplow.net/api
